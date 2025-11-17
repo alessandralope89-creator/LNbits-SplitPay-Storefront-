@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | SplitPay</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dark">
+  <header class="app-header">
+    <div class="logo">⚡ SplitPay Storefront</div>
+    <nav>
+      <a href="index.html">Tienda</a>
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <button class="theme-toggle" id="themeToggle" title="Cambiar tema">🌙</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="card-header">
+        <h2>Resumen de pagos</h2>
+        <div class="filters">
+          <label>
+            Desde
+            <input type="date" id="fromDate" />
+          </label>
+          <label>
+            Hasta
+            <input type="date" id="toDate" />
+          </label>
+          <button id="filterBtn" class="btn secondary">Filtrar</button>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Pagos totales</span>
+          <span id="totalPayments" class="stat-value">Cargando...</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Sats cobrados</span>
+          <span id="totalAmount" class="stat-value">Cargando...</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Promedio de venta</span>
+          <span id="avgSale" class="stat-value">Cargando...</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Producto más vendido</span>
+          <span id="topProduct" class="stat-value">Cargando...</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h3>Ventas por día</h3>
+      </div>
+      <canvas id="salesChart" height="100"></canvas>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <div class="card-header">
+          <h3>Ingresos por miembro</h3>
+        </div>
+        <canvas id="splitsChart" height="200"></canvas>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Pagos recientes</h3>
+          <div style="display: flex; gap: 0.5rem;">
+            <button id="exportCSV" class="btn secondary">📄 CSV</button>
+            <button id="exportPDF" class="btn secondary">📑 PDF</button>
+          </div>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Producto</th>
+              <th>Monto (sat)</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="paymentsTableBody">
+            <tr>
+              <td colspan="4" style="text-align: center; padding: 2rem;">Cargando datos...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>Dashboard LNbits SplitPay</span>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Socket.IO DESACTIVADO para evitar bucles -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SplitPay Storefront</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="dark">
+  <header class="app-header">
+    <div class="logo">⚡ SplitPay Storefront</div>
+    <nav>
+      <a href="index.html" class="active">Tienda</a>
+      <a href="dashboard.html">Dashboard</a>
+      <button class="theme-toggle" id="themeToggle" title="Cambiar tema">🌙</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Productos Lightning con Split Payments</h1>
+      <p>Vende productos y reparte los pagos automáticamente entre tu equipo usando LNbits.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Productos</h2>
+        <button id="addProductBtn" class="btn primary">+ Crear producto demo</button>
+      </div>
+      <div id="productsList" class="grid">
+        <div style="margin-top:0.75rem; display:flex; justify-content:flex-end;">
+          <a class="btn primary" href="product.html?id=${p.id}">Comprar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>Construido para hackathons ⚡ LNbits</span>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Socket.IO DESACTIVADO para evitar bucles -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
